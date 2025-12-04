@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivam Panchal | MIS Analyst & Data Professional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header/Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="40" fill="white" opacity="0.05"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero .tagline {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .location {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border: 2px solid white;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-links a:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 20px;
+        }
+
+        section:nth-child(even) {
+            background: white;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: var(--primary);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Summary Section */
+        .summary-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--light);
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .job {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .job:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .job h3 {
+            color: var(--primary);
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .job .company {
+            color: var(--gray);
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .job .duration {
+            color: var(--gray);
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .job ul {
+            margin-left: 20px;
+            color: var(--gray);
+        }
+
+        .job ul li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .project-card p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* Education Section */
+        .education-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .education-card h3 {
+            color: var(--primary);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .education-card .degree {
+            font-size: 1.2em;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .education-card .duration {
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero .tagline {
+                font-size: 1.1em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Shivam Panchal</h1>
+            <p class="tagline">MIS Analyst | Data Analyst | Business Intelligence Specialist</p>
+            <p class="location">📍 Pune, Maharashtra, India</p>
+            <div class="contact-links">
+                <a href="mailto:shivampanchal771@gmail.com">✉ Email</a>
+                <a href="https://www.linkedin.com/in/shivam-panchal-01aa8b212" target="_blank">💼 LinkedIn</a>
+                <a href="https://github.com/shivampanchal14" target="_blank">💻 GitHub</a>
+                <a href="tel:+917340492327">📱 +91 7340492327</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="summary-content">
+                <p>Results-driven MIS Analyst & Data Professional with 3.5 years of experience turning raw data into actionable business insights. Specialized in Python, SQL, Power BI, data analysis, MIS reporting, and business intelligence. Proven track record of improving data accuracy, automating reports, and enabling faster decision-making.</p>
+                <br>
+                <p>Currently working as a Freelance Data Analyst supporting manufacturing and healthcare clients across India and the US. Expert in building end-to-end ERP and data models, automated MIS dashboards, and secure Power BI solutions with Row-Level Security (RLS).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Data Analysis & BI</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">DAX</span>
+                        <span class="skill-tag">ETL</span>
+                        <span class="skill-tag">Data Modeling</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>MIS & Reporting</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MIS Reporting</span>
+                        <span class="skill-tag">Automation</span>
+                        <span class="skill-tag">Dashboards</span>
+                        <span class="skill-tag">KPI Tracking</span>
+                        <span class="skill-tag">Financial Analysis</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Data Visualization</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Interactive Dashboards</span>
+                        <span class="skill-tag">Data Storytelling</span>
+                        <span class="skill-tag">Excel Advanced</span>
+                        <span class="skill-tag">Reports</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Specialized</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ERP Systems</span>
+                        <span class="skill-tag">Data Science</span>
+                        <span class="skill-tag">Row-Level Security</span>
+                        <span class="skill-tag">Data Governance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            <div class="experience-timeline">
+                <div class="job">
+                    <h3>Data Analyst</h3>
+                    <p class="company">Freelancer - Self Employed</p>
+                    <p class="duration">January 2025 - Present | Remote, India</p>
+                    <ul>
+                        <li>Partnered with an Indian manufacturing client to design and activate a complete sales-to-billing and accounts ERP framework, integrating end-to-end business processes</li>
+                        <li>Automated MIS reporting and consolidated 5 years of historical data with 96% accuracy, delivering a centralized, one-stop data solution</li>
+                        <li>Collaborated with a US healthcare client to design robust data models and develop two Power BI dashboards (management and department-level)</li>
+                        <li>Enabled sales performance tracking by representatives, automated scheduled data refreshes and email alerts</li>
+                        <li>Implemented Row-Level Security (RLS) to ensure strong data governance and controlled access</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <h3>Management Information System Analyst</h3>
+                    <p class="company">Aaryavart Infrastructure Pvt. Ltd.</p>
+                    <p class="duration">August 2023 - October 2024 (1 year 3 months) | Ahmedabad, Gujarat</p>
+                    <ul>
+                        <li>Generated and maintained regular financial reports (P&L, Balance Sheets, Cash Flow) for management</li>
+                        <li>Analyzed financial data to identify trends, variances, and key performance indicators (KPIs)</li>
+                        <li>Created and maintained dashboards to visualize financial metrics for management decision-making</li>
+                        <li>Automated financial reporting processes to ensure timely and accurate data delivery</li>
+                        <li>Ensured the accuracy, consistency, and reliability of financial data used in reports</li>
+                        <li>Collaborated with finance and other departments to refine reporting requirements and data processes</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <h3>Management Information System Analyst</h3>
+                    <p class="company">Vinayak Consultancy Services</p>
+                    <p class="duration">May 2021 - June 2023 (2 years 2 months) | Udaipur, Rajasthan</p>
+                    <ul>
+                        <li>Maintained accurate financial records in compliance with accounting standards</li>
+                        <li>Utilized advanced Excel functions and data analysis techniques to interpret financial data</li>
+                        <li>Provided actionable insights from financial data to support decision-making</li>
+                        <li>Assisted in generating financial reports to ensure accurate and timely information for strategic decisions</li>
+                        <li>Contributed to improving data-driven decision-making through financial analysis and reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Key Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Manufacturing ERP System</h3>
+                    <p>Designed and implemented a complete sales-to-billing and accounts ERP framework for an Indian manufacturing client. Consolidated 5 years of historical data with 96% accuracy.</p>
+                    <div>
+                        <span class="project-badge">ERP</span>
+                        <span class="project-badge">Data Integration</span>
+                        <span class="project-badge">Automation</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Healthcare Analytics Dashboard</h3>
+                    <p>Built two-tier Power BI dashboards for a US healthcare client with automated refreshes, email alerts, and Row-Level Security for secure data access.</p>
+                    <div>
+                        <span class="project-badge">Power BI</span>
+                        <span class="project-badge">Healthcare</span>
+                        <span class="project-badge">RLS</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Financial MIS Automation</h3>
+                    <p>Automated financial reporting processes including P&L, Balance Sheets, and Cash Flow statements, reducing report generation time by 70%.</p>
+                    <div>
+                        <span class="project-badge">Finance</span>
+                        <span class="project-badge">Automation</span>
+                        <span class="project-badge">Dashboards</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2>Education & Certifications</h2>
+            <div class="education-card">
+                <h3>LEO COLLEGE</h3>
+                <p class="degree">B.Sc. in Computer Science</p>
+                <p class="duration">June 2020 - May 2023</p>
+                <br>
+                <div style="margin-top: 20px;">
+                    <span class="project-badge">Certified Data Scientist</span>
+                    <span class="project-badge">Intern Member</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Shivam Panchal. All rights reserved.</p>
+            <p style="margin-top: 10px;">
+                <a href="mailto:shivampanchal771@gmail.com">shivampanchal771@gmail.com</a> | 
+                <a href="https://www.linkedin.com/in/shivam-panchal-01aa8b212" target="_blank">LinkedIn</a> | 
+                <a href="https://github.com/shivampanchal14" target="_blank">GitHub</a>
+            </p>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #94a3b8;">
+                Open to opportunities in Data Analytics, Business Intelligence, and MIS roles
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
